@@ -1,0 +1,7 @@
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Tests\bin\Debug\net9.0\.msCoverageSourceRootsMapping_TaskManagement.Tests
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Tests\bin\Debug\net9.0\CoverletSourceRootsMapping_TaskManagement.Tests
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Tests\obj\Debug\net9.0\TaskManagement.Tests.csproj.AssemblyReference.cache
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Tests\obj\Debug\net9.0\TaskManagement.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Tests\obj\Debug\net9.0\TaskManagement.Tests.AssemblyInfoInputs.cache
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Tests\obj\Debug\net9.0\TaskManagement.Tests.AssemblyInfo.cs
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Tests\obj\Debug\net9.0\TaskManagement.Tests.csproj.CoreCompileInputs.cache

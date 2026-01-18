@@ -1,0 +1,11 @@
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Domain\bin\Debug\net8.0\TaskManagement.Domain.deps.json
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Domain\bin\Debug\net8.0\TaskManagement.Domain.dll
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Domain\bin\Debug\net8.0\TaskManagement.Domain.pdb
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Domain\obj\Debug\net8.0\TaskManagement.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Domain\obj\Debug\net8.0\TaskManagement.Domain.AssemblyInfoInputs.cache
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Domain\obj\Debug\net8.0\TaskManagement.Domain.AssemblyInfo.cs
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Domain\obj\Debug\net8.0\TaskManagement.Domain.csproj.CoreCompileInputs.cache
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Domain\obj\Debug\net8.0\TaskManagement.Domain.dll
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Domain\obj\Debug\net8.0\refint\TaskManagement.Domain.dll
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Domain\obj\Debug\net8.0\TaskManagement.Domain.pdb
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Domain\obj\Debug\net8.0\ref\TaskManagement.Domain.dll
