@@ -27,7 +27,7 @@ namespace TaskManagement.API.Controllers
             var project = await _projectService.CreateProjectAsync(userId, dto);
 
             var userName = User.FindFirst(ClaimTypes.Name)?.Value ?? "Unknown";
-            await _activityLogService.LogActivityAsync(userId, userName, "Created Project", project.Name);
+            await _activityLogService.LogActivityAsync(userId, userName, "Created a new project", "project_created", null, project.Name, project.Name);
 
             return CreatedAtAction(nameof(GetProject), new { id = project.Id }, project);
         }
@@ -56,6 +56,22 @@ namespace TaskManagement.API.Controllers
             return Ok(new { message = "Member added successfully" });
         }
 
+        [HttpDelete("{id}/members/{memberUserId}")]
+        public async Task<IActionResult> RemoveMember(int id, int memberUserId)
+        {
+            var success = await _projectService.RemoveMemberAsync(id, memberUserId);
+            if (!success) return BadRequest("Member not found or cannot be removed.");
+            return Ok(new { message = "Member removed successfully" });
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateProject(int id, [FromBody] CreateProjectDto dto)
+        {
+            var project = await _projectService.UpdateProjectAsync(id, dto);
+            if (project == null) return NotFound();
+            return Ok(project);
+        }
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteProject(int id)
         {
@@ -65,7 +81,7 @@ namespace TaskManagement.API.Controllers
             if (!success) return NotFound("Project not found or you don't have permission to delete it.");
 
             var userName = User.FindFirst(ClaimTypes.Name)?.Value ?? "Unknown";
-            await _activityLogService.LogActivityAsync(userId, userName, "Deleted Project", projectName ?? "Unknown");
+            await _activityLogService.LogActivityAsync(userId, userName, "Deleted a project", "project_deleted", null, projectName, projectName ?? "Unknown");
 
             return Ok(new { message = "Project deleted successfully" });
         }

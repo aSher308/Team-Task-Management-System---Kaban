@@ -12,6 +12,8 @@ namespace TaskManagement.Domain.Entities
 
         public string Description { get; set; } = string.Empty;
 
+        public string Color { get; set; } = "#3b82f6";
+
         public int OwnerId { get; set; }
         public User? Owner { get; set; }
 

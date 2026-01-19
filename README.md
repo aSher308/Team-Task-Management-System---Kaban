@@ -1,71 +1,107 @@
-# 🚀 Team Task Management System
+# TaskFlow - Team Task Management System
 
-A professional, full-stack project management application built with **ASP.NET Core 8 Web API** and **React (Vite + TypeScript)**. This system provides a streamlined experience for teams to manage workspaces, collaborate on projects, and track tasks via an interactive Kanban board.
+TaskFlow is a modern, full-stack task management application designed for agile teams. Built with **ASP.NET Core 8 Web API** and **Next.js 15**, it provides a seamless and responsive experience for managing projects, tasks, and team collaboration.
 
-## ✨ Core Features
+![UI Preview](/placeholder.svg) *(Add specific screenshot path if available)*
 
-### 📋 Project & Workspace Management
-- **Dashboard Overview**: Data-driven dashboard with real-time statistics (Total Tasks, Pending, Completed).
-- **Project Workspaces**: Create and manage multiple projects with dedicated headers and progress tracking.
-- **Search & Filter**: Quickly find projects or tasks using the built-in search functionality.
-- **Secure Deletion**: Project owners can permanently delete workspaces with a confirmation modal.
+## 🚀 Technologies
 
-###  Kanban Board & Workflow
-- **Interactive Drag & Drop**: Smoothly move tasks between **Todo**, **In Progress**, and **Done** columns.
-- **One-Way Workflow Logic**: Enforces a professional workflow (Todo → In Progress → Done) to prevent accidental status regression.
-- **Task Metadata**: Tracks priority, descriptions, and due dates.
+### Backend
+-   **Framework:** [.NET 8 Web API](https://dotnet.microsoft.com/)
+-   **Database:** SQLite (Entity Framework Core)
+-   **Authentication:** JWT (JSON Web Tokens)
+-   **Security:** BCrypt password hashing
+-   **Architecture:** Clean Architecture principles
 
-### 🤝 Team Collaboration
-- **Member Management**: Invite team members via email.
-- **Activity Log**: Chronological feed of all actions (e.g., "Khoa moved Task A to Done") with **Vietnam Timezone (UTC+7)** support.
-- **Team Presence**: Displays member avatars and roles within each project workspace.
+### Frontend
+-   **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
+-   **Language:** TypeScript
+-   **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+-   **Components:** [shadcn/ui](https://ui.shadcn.com/)
+-   **Icons:** [Lucide React](https://lucide.dev/)
+-   **State Management:** [Zustand](https://github.com/pmndrs/zustand)
+-   **HTTP Client:** Axios
 
-### 🛡️ Security & Architecture
-- **JWT Authentication**: Secure login and registration with token-based authorization.
-- **Clean Architecture**: Organized into Domain, Application, Infrastructure, and API layers for maximum maintainability.
-- **Unit Testing**: Robust testing suite for core business logic using **xUnit**, **Moq**, and **FluentAssertions**.
+## ✨ Key Features
 
-## 🛠 Tech Stack
+-   **🔐 Authentication & Security**
+    -   Secure Login & Registration
+    -   Profile Management (Update Name, Email, Avatar)
+    -   Password Change functionality
+    -   Role-based access checks (Owner, Admin, Member, Viewer)
 
-- **Backend**: C#, .NET 8, EF Core, SQL Server, JWT, xUnit
-- **Frontend**: React 18, TypeScript, Vite, TailwindCSS, Axios
-- **Database**: SQL Server (LocalDB support)
-- **API Documentation**: Swagger/OpenAPI
+-   **📋 Project Management**
+    -   Create, Edit, and Delete Projects
+    -   **My Projects** vs. **Joined Projects** separation for better organization
+    -   Visual Project Cards with progress bars
+    -   "Manager" badges for projects you own
 
-## 🏁 Getting Started
+-   **📊 Kanban Board**
+    -   Drag-and-drop task management
+    -   Columns: To Do, In Progress, In Review, Done
+    -   Filter tasks by assignee, priority, or search text
+    -   Real-time updates
 
-### 1. Backend Setup
+-   **👥 Team Collaboration**
+    -   Invite members to projects via email
+    -   Assign tasks to specific project members
+    -   View team statistics and roles
+
+-   **📈 Dashboard & Analytics**
+    -   Overview of total, in-progress, and completed tasks
+    -   Recent activity feed (Task creation, completion, etc.)
+    -   Visual statistics
+
+-   **🎨 User Interface**
+    -   Clean, modern design
+    -   **Dark Mode** / Light Mode support
+    -   Responsive layout for all devices
+
+## 🛠️ Installation & Setup
+
+### Prerequisites
+-   [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+-   [Node.js 18+](https://nodejs.org/)
+
+### 1. Backend Setup (ASP.NET Core)
+Navigate to the API directory:
 ```bash
-# Update Database (Apply Migrations)
-dotnet ef database update --project TaskManagement.Infrastructure --startup-project TaskManagement.API
-
-# Run the API
 cd TaskManagement.API
+```
+Restore dependencies and apply database migrations:
+```bash
+dotnet restore
+dotnet ef database update
+```
+Run the server:
+```bash
 dotnet run
 ```
-*API runs at `http://localhost:5038`. Swagger UI: `http://localhost:5038/swagger`*
+The backend API will start at `http://localhost:5000`.
 
-### 2. Frontend Setup
+### 2. Frontend Setup (Next.js)
+Navigate to the client directory:
 ```bash
 cd client
+```
+Install dependencies:
+```bash
 npm install
+```
+Start the development server:
+```bash
 npm run dev
 ```
-*Frontend runs at `http://localhost:5173`*
+The frontend application will be available at `http://localhost:3000`.
 
-### 3. Testing
-```bash
-cd TaskManagement.Tests
-dotnet test
-```
+## 📝 Usage Guide
 
-## 📦 Architecture
-The project follows **Clean Architecture** principles:
-- **Domain**: Core entities and business rules (POCO classes).
-- **Application**: Service layer, interfaces, and DTOs.
-- **Infrastructure**: Data access (EF Core), persistence logic, and external services.
-- **API**: Controllers, middleware, and request/response handling.
+1.  **Register** a new account.
+2.  **Create a Project** from the Dashboard or Projects page.
+3.  **Invite Members** to your project (optional).
+4.  **Create Tasks** within the project, setting priority, due dates, and assignees.
+5.  Use the **Kanban Board** to track progress by dragging tasks between columns.
+6.  Go to **Settings** to manage your profile or change your password.
 
----
-*Created for Internship Interview Preparation.*
-
+## 📄 License
+This project is licensed under the MIT License.

@@ -15,3 +15,4 @@ C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.A
 C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Application\obj\Debug\net8.0\refint\TaskManagement.Application.dll
 C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Application\obj\Debug\net8.0\TaskManagement.Application.pdb
 C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Application\obj\Debug\net8.0\ref\TaskManagement.Application.dll
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.Application\obj\Debug\net8.0\TaskManagement.Application.sourcelink.json

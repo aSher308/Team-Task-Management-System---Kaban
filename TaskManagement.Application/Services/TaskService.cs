@@ -23,9 +23,10 @@ namespace TaskManagement.Application.Services
                 Title = dto.Title,
                 Description = dto.Description,
                 Priority = dto.Priority,
+                Tags = dto.Tags,
                 DueDate = dto.DueDate,
                 AssignedUserId = dto.AssignedUserId,
-                Status = "Todo"
+                Status = "todo"
             };
 
             _context.Tasks.Add(task);
@@ -34,12 +35,50 @@ namespace TaskManagement.Application.Services
             return await MapToDto(task);
         }
 
-        public async Task<bool> UpdateTaskStatusAsync(int taskId, string status)
+        public async Task<bool> UpdateTaskStatusAsync(int taskId, string status, int requestingUserId)
         {
             var task = await _context.Tasks.FindAsync(taskId);
             if (task == null) return false;
 
+            if (task.AssignedUserId.HasValue && task.AssignedUserId != requestingUserId)
+            {
+                throw new UnauthorizedAccessException("You can only edit tasks assigned to you.");
+            }
+
             task.Status = status;
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<TaskDto> UpdateTaskAsync(int taskId, CreateTaskDto dto, int requestingUserId)
+        {
+            var task = await _context.Tasks.FindAsync(taskId);
+            if (task == null) return null;
+
+            if (task == null) return null;
+
+            if (task.AssignedUserId.HasValue && task.AssignedUserId != requestingUserId)
+            {
+                throw new UnauthorizedAccessException("You can only edit tasks assigned to you.");
+            }
+
+            task.Title = dto.Title;
+            task.Description = dto.Description;
+            task.Priority = dto.Priority;
+            task.Tags = dto.Tags;
+            task.DueDate = dto.DueDate;
+            task.AssignedUserId = dto.AssignedUserId;
+
+            await _context.SaveChangesAsync();
+            return await MapToDto(task);
+        }
+
+        public async Task<bool> DeleteTaskAsync(int taskId)
+        {
+            var task = await _context.Tasks.FindAsync(taskId);
+            if (task == null) return false;
+
+            _context.Tasks.Remove(task);
             await _context.SaveChangesAsync();
             return true;
         }
@@ -70,7 +109,8 @@ namespace TaskManagement.Application.Services
                     Priority = task.Priority,
                     DueDate = task.DueDate,
                     AssignedUserId = task.AssignedUserId,
-                    AssignedUserName = task.AssignedUser?.Username
+                    AssignedUserName = task.AssignedUser?.Username,
+                    Tags = task.Tags
                 });
             }
             return dtos;
@@ -92,7 +132,8 @@ namespace TaskManagement.Application.Services
                 Priority = task.Priority,
                 DueDate = task.DueDate,
                 AssignedUserId = task.AssignedUserId,
-                AssignedUserName = assignedUserName
+                AssignedUserName = assignedUserName,
+                Tags = task.Tags
             };
         }
     }

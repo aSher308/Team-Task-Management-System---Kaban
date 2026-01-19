@@ -15,8 +15,10 @@ namespace TaskManagement.Domain.Entities
 
         public string Description { get; set; } = string.Empty;
 
-        public string Status { get; set; } = "Todo"; // Todo, InProgress, Done
-        public string Priority { get; set; } = "Medium"; // Low, Medium, High
+        public string Status { get; set; } = "todo"; // todo, in-progress, review, done
+        public string Priority { get; set; } = "medium"; // low, medium, high, urgent
+
+        public string Tags { get; set; } = string.Empty;
 
         public DateTime? DueDate { get; set; }
 

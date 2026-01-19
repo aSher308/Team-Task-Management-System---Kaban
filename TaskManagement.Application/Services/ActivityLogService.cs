@@ -1,7 +1,8 @@
-using Microsoft.EntityFrameworkCore;
+using TaskManagement.Application.DTOs.Tasks;
 using TaskManagement.Application.Interfaces;
 using TaskManagement.Domain.Entities;
 using TaskManagement.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace TaskManagement.Application.Services
 {
@@ -14,13 +15,16 @@ namespace TaskManagement.Application.Services
             _context = context;
         }
 
-        public async Task LogActivityAsync(int userId, string userName, string action, string target)
+        public async Task LogActivityAsync(int userId, string userName, string action, string type, string? taskTitle = null, string? projectName = null, string target = "")
         {
             var log = new ActivityLog
             {
                 UserId = userId,
                 UserName = userName,
                 Action = action,
+                Type = type,
+                TaskTitle = taskTitle,
+                ProjectName = projectName,
                 Target = target,
                 Timestamp = DateTime.UtcNow
             };
@@ -29,13 +33,23 @@ namespace TaskManagement.Application.Services
             await _context.SaveChangesAsync();
         }
 
-        public async Task<IEnumerable<ActivityLog>> GetRecentLogsAsync(int userId)
+        public async Task<IEnumerable<ActivityLogDto>> GetRecentLogsAsync(int userId)
         {
-            // For now, return global logs or project-related logs visible to user
-            // Simplified: Return latest 10 logs globally for now (or improve to filter by user's projects if needed)
             return await _context.ActivityLogs
                 .OrderByDescending(l => l.Timestamp)
-                .Take(10)
+                .Take(20)
+                .Select(l => new ActivityLogDto
+                {
+                    Id = l.Id,
+                    UserId = l.UserId,
+                    UserName = l.UserName,
+                    Action = l.Action,
+                    Type = l.Type,
+                    TaskTitle = l.TaskTitle,
+                    ProjectName = l.ProjectName,
+                    Target = l.Target,
+                    Timestamp = l.Timestamp
+                })
                 .ToListAsync();
         }
     }

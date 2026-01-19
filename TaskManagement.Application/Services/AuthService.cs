@@ -38,6 +38,7 @@ namespace TaskManagement.Application.Services
                 Username = dto.Username,
                 Email = dto.Email,
                 Role = "Member",
+                Avatar = $"https://api.dicebear.com/7.x/avataaars/svg?seed={dto.Username}",
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password)
             };
 
@@ -58,6 +59,49 @@ namespace TaskManagement.Application.Services
             return GenerateAuthResponse(user);
         }
 
+        public async Task<AuthResponseDto> UpdateProfileAsync(int userId, UpdateProfileDto dto)
+        {
+            var user = await _context.Users.FindAsync(userId);
+            if (user == null) throw new Exception("User not found.");
+
+            // Check if username/email taken by others
+            if (await _context.Users.AnyAsync(u => u.Id != userId && u.Username == dto.Username))
+            {
+                throw new Exception("Username already exists.");
+            }
+            
+            // Only update email if provided and valid
+            if (!string.IsNullOrEmpty(dto.Email) && dto.Email != user.Email)
+            {
+                 if (await _context.Users.AnyAsync(u => u.Id != userId && u.Email == dto.Email))
+                 {
+                     throw new Exception("Email already exists.");
+                 }
+                 user.Email = dto.Email;
+            }
+
+            user.Username = dto.Username;
+            user.Avatar = $"https://api.dicebear.com/7.x/avataaars/svg?seed={dto.Username}";
+
+            await _context.SaveChangesAsync();
+            return GenerateAuthResponse(user);
+        }
+
+        public async Task<bool> ChangePasswordAsync(int userId, ChangePasswordDto dto)
+        {
+            var user = await _context.Users.FindAsync(userId);
+            if (user == null) throw new Exception("User not found.");
+
+            if (!BCrypt.Net.BCrypt.Verify(dto.CurrentPassword, user.PasswordHash))
+            {
+                throw new Exception("Incorrect current password.");
+            }
+
+            user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.NewPassword);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
         private AuthResponseDto GenerateAuthResponse(User user)
         {
             var token = GenerateJwtToken(user);
@@ -66,6 +110,7 @@ namespace TaskManagement.Application.Services
                 Id = user.Id,
                 Username = user.Username,
                 Email = user.Email,
+                Avatar = user.Avatar,
                 Role = user.Role,
                 Token = token
             };

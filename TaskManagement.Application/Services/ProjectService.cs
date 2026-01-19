@@ -21,6 +21,7 @@ namespace TaskManagement.Application.Services
             {
                 Name = dto.Name,
                 Description = dto.Description,
+                Color = dto.Color,
                 OwnerId = userId,
                 // Add owner as a member with 'Owner' role
                 Members = new List<ProjectMember>
@@ -37,9 +38,20 @@ namespace TaskManagement.Application.Services
                 Id = project.Id,
                 Name = project.Name,
                 Description = project.Description,
+                Color = project.Color,
                 OwnerId = project.OwnerId,
                 OwnerName = await _context.Users.Where(u => u.Id == userId).Select(u => u.Username).FirstOrDefaultAsync() ?? "Unknown",
-                CreatedAt = project.CreatedAt
+                CreatedAt = project.CreatedAt,
+                Members = new List<ProjectMemberDto>
+                {
+                    new ProjectMemberDto
+                    {
+                        UserId = userId,
+                        Username = await _context.Users.Where(u => u.Id == userId).Select(u => u.Username).FirstOrDefaultAsync() ?? "Unknown",
+                        Email = await _context.Users.Where(u => u.Id == userId).Select(u => u.Email).FirstOrDefaultAsync() ?? "",
+                        Role = "Owner"
+                    }
+                }
             };
         }
 
@@ -53,9 +65,17 @@ namespace TaskManagement.Application.Services
                     Id = p.Id,
                     Name = p.Name,
                     Description = p.Description,
+                    Color = p.Color,
                     OwnerId = p.OwnerId,
                     OwnerName = p.Owner != null ? p.Owner.Username : "Unknown",
-                    CreatedAt = p.CreatedAt
+                    CreatedAt = p.CreatedAt,
+                    Members = p.Members.Select(m => new ProjectMemberDto
+                    {
+                        UserId = m.UserId,
+                        Username = m.User.Username,
+                        Email = m.User.Email,
+                        Role = m.Role
+                    }).ToList()
                 })
                 .ToListAsync();
         }
@@ -69,6 +89,7 @@ namespace TaskManagement.Application.Services
                     Id = p.Id,
                     Name = p.Name,
                     Description = p.Description,
+                    Color = p.Color,
                     OwnerId = p.OwnerId,
                     OwnerName = p.Owner != null ? p.Owner.Username : "Unknown",
                     CreatedAt = p.CreatedAt,
@@ -76,6 +97,7 @@ namespace TaskManagement.Application.Services
                     {
                         UserId = m.UserId,
                         Username = m.User.Username,
+                        Email = m.User.Email,
                         Role = m.Role
                     }).ToList()
                 })
@@ -104,6 +126,44 @@ namespace TaskManagement.Application.Services
 
             await _context.SaveChangesAsync();
             return true;
+        }
+
+        public async Task<bool> RemoveMemberAsync(int projectId, int userId)
+        {
+            var member = await _context.ProjectMembers
+                .FirstOrDefaultAsync(pm => pm.ProjectId == projectId && pm.UserId == userId);
+            
+            if (member == null) return false;
+
+            // Don't allow removing the owner
+            var project = await _context.Projects.FindAsync(projectId);
+            if (project?.OwnerId == userId) return false;
+
+            _context.ProjectMembers.Remove(member);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<ProjectDto> UpdateProjectAsync(int projectId, CreateProjectDto dto)
+        {
+            var project = await _context.Projects.FindAsync(projectId);
+            if (project == null) return null;
+
+            project.Name = dto.Name;
+            project.Description = dto.Description;
+            project.Color = dto.Color;
+
+            await _context.SaveChangesAsync();
+
+            return new ProjectDto
+            {
+                Id = project.Id,
+                Name = project.Name,
+                Description = project.Description,
+                Color = project.Color,
+                OwnerId = project.OwnerId,
+                CreatedAt = project.CreatedAt
+            };
         }
 
         public async Task<(bool success, string? projectName)> DeleteProjectAsync(int projectId, int userId)

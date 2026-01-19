@@ -144,3 +144,4 @@ C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.A
 C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.API\obj\Debug\net8.0\TaskManagement.API.pdb
 C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.API\obj\Debug\net8.0\TaskManagement.API.genruntimeconfig.cache
 C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.API\obj\Debug\net8.0\ref\TaskManagement.API.dll
+C:\Users\manhc\.gemini\antigravity\scratch\TaskManagementSystem\TaskManagement.API\obj\Debug\net8.0\TaskManagement.API.sourcelink.json

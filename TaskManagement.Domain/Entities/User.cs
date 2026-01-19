@@ -18,7 +18,9 @@ namespace TaskManagement.Domain.Entities
         [Required]
         public string PasswordHash { get; set; } = string.Empty;
 
-        public string Role { get; set; } = "Member"; // Admin, Member
+        public string Avatar { get; set; } = string.Empty;
+
+        public string Role { get; set; } = "Member"; // Admin, Member, Viewer
 
         // Navigation properties
         public ICollection<ProjectMember> ProjectMemberships { get; set; } = new List<ProjectMember>();

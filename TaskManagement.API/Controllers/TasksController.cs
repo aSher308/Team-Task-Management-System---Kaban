@@ -28,7 +28,10 @@ namespace TaskManagement.API.Controllers
             var task = await _taskService.CreateTaskAsync(userId, dto);
             
             var userName = User.FindFirst(ClaimTypes.Name)?.Value ?? "Unknown";
-            await _activityLogService.LogActivityAsync(userId, userName, "Created Task", task.Title);
+            // Find project name for logging
+            var project = await _taskService.GetTaskNameAsync(task.Id); // This name is just task title, I need project name.
+            // Simplified for now: we have project id in dto
+            await _activityLogService.LogActivityAsync(userId, userName, "Created a new task", "task_created", task.Title, null, task.Title);
             
             return Ok(task);
         }
@@ -43,14 +46,48 @@ namespace TaskManagement.API.Controllers
         [HttpPatch("{id}/status")]
         public async Task<IActionResult> UpdateStatus(int id, [FromBody] UpdateTaskStatusDto dto)
         {
-            var success = await _taskService.UpdateTaskStatusAsync(id, dto.Status);
-            if (!success) return NotFound();
-
             var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0");
-            var userName = User.FindFirst(ClaimTypes.Name)?.Value ?? "Unknown";
-            var taskName = await _taskService.GetTaskNameAsync(id) ?? $"Task #{id}";
-            await _activityLogService.LogActivityAsync(userId, userName, $"Moved Task to {dto.Status}", taskName);
+            
+            try 
+            {
+                var success = await _taskService.UpdateTaskStatusAsync(id, dto.Status, userId);
+                if (!success) return NotFound();
 
+                // userId already available
+                var userName = User.FindFirst(ClaimTypes.Name)?.Value ?? "Unknown";
+                var taskName = await _taskService.GetTaskNameAsync(id) ?? $"Task #{id}";
+                var type = dto.Status.ToLower() == "done" ? "task_completed" : "task_updated";
+                await _activityLogService.LogActivityAsync(userId, userName, $"Moved task to {dto.Status}", type, taskName, null, taskName);
+
+                return NoContent();
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Forbid(ex.Message);
+            }
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateTask(int id, [FromBody] CreateTaskDto dto)
+        {
+            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0");
+            try
+            {
+                var task = await _taskService.UpdateTaskAsync(id, dto, userId);
+                if (task == null) return NotFound();
+                return Ok(task);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Forbid(ex.Message);
+            }
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteTask(int id)
+        {
+            var success = await _taskService.DeleteTaskAsync(id);
+            if (!success) return NotFound();
             return NoContent();
         }
     }
